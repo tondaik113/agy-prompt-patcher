@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, python-version: "3.9" }
+          - { os: ubuntu-24.04, python-version: "3.10" }
+          - { os: ubuntu-24.04, python-version: "3.11" }
+          - { os: ubuntu-24.04, python-version: "3.12" }
+          - { os: ubuntu-24.04, python-version: "3.13" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile check
+        run: python -m compileall -q agypatch agy_patcher.py tools
+      - name: Launcher sanity (ASCII + CRLF)
+        run: python tools/check_launcher.py
+      - name: Secret & path hygiene check
+        run: python tools/scrub_secrets.py --check
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: CLI smoke test (no binary present)
+        run: |
+          python agy_patcher.py --version
+          python agy_patcher.py recipes
+          python agy_patcher.py quick --help
+          python agy_patcher.py verify --help
+          python agy_patcher.py menu --help
+          python agy_patcher.py stop-app --help

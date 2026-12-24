@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Build & PyInstaller outputs
+build/
+dist/
+*.spec
+*.exe
+
+# Patcher backups & scratch outputs (never commit raw binaries)
+.agybak/
+*.agybak
+*.agybak.json
+*.agy-tmp
+*.bin
+work/
+exports/
+tools/scrub.local.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "builds": [
+    {
+      "label": "Antigravity 2.31.2 · win-x64 · factory",
+      "product_version": "2.31.2",
+      "size": 197992960,
+      "sha256": "e40f0447109c43ece15e7025ca0864a138e0e16cb8864d4ccf64a00512a99e1a",
+      "path": "resources/bin/language_server.exe",
+      "note": "Bản gốc xuất xưởng chưa vá (Antigravity 2.31.2). Toàn bộ 34 quy tắc bật trong 2.31.2.json khớp hoàn chỉnh; lần vá đầu sẽ tự khóa làm bản gốc vĩnh viễn."
+    },
+    {
+      "label": "Antigravity 2.29.0 · win-x64 · factory",
+      "product_version": "2.29.0",
+      "size": 187342336,
+      "sha256": "c98e7c331da5bcc37002a550e7d625b4c636f775fa2804f73777c6a500e1c3d5",
+      "path": "resources/bin/language_server.exe",
+      "note": "Bản gốc xuất xưởng chưa vá (Antigravity 2.29.0). Dùng làm mốc đối chiếu khi kiểm toán bản cài đặt."
+    }
+  ],
+  "known_patched": [
+    {
+      "label": "2.29.0 + 22 rules (bản đã vá trước đó)",
+      "product_version": "2.29.0",
+      "size": 187342336,
+      "sha256": "0e3cc5531610bf53c91dde8d7112598f0440915c2185ad6748cfc061fe1db04d",
+      "note": "Chỉ dùng nhận diện trạng thái đã vá, không dùng làm bản gốc xuất xưởng."
+    }
+  ]
+}
